@@ -1,0 +1,184 @@
+const usersJson = [
+  { id: 1, name: "John Carter", email: "john.carter@example.com", role: "admin", isActive: true },
+  { id: 2, name: "Steve Brown", email: "steve.brown@example.com", role: "user", isActive: true },
+  { id: 3, name: "Max Wilson", email: "max.wilson@example.com", role: "user", isActive: false },
+  { id: 4, name: "Anna Taylor", email: "anna.taylor@example.com", role: "manager", isActive: true },
+  { id: 5, name: "Kate Moore", email: "kate.moore@example.com", role: "user", isActive: true },
+  { id: 6, name: "Tom Harris", email: "tom.harris@example.com", role: "user", isActive: false },
+  { id: 7, name: "Lucas White", email: "lucas.white@example.com", role: "manager", isActive: true },
+  { id: 8, name: "Olivia Walker", email: "olivia.walker@example.com", role: "user", isActive: true },
+  { id: 9, name: "Daniel Hall", email: "daniel.hall@example.com", role: "admin", isActive: true },
+  { id: 10, name: "Sophia Allen", email: "sophia.allen@example.com", role: "user", isActive: false },
+  { id: 11, name: "James Young", email: "james.young@example.com", role: "user", isActive: true },
+  { id: 12, name: "Emma King", email: "emma.king@example.com", role: "manager", isActive: true }
+];
+
+const networkElementsJson = [
+  { id: 1, type: "switch", model: "Cisco Catalyst 2960", ip: "10.0.0.1", status: "online", location: "Kyiv DC-1" },
+  { id: 2, type: "router", model: "MikroTik CCR1009", ip: "10.0.0.2", status: "online", location: "Kyiv DC-1" },
+  { id: 3, type: "base_station", model: "Huawei BBU5900", ip: "10.1.0.10", status: "warning", location: "Tower A12" },
+  { id: 4, type: "switch", model: "HP Aruba 2530", ip: "10.0.1.5", status: "offline", location: "Lviv Node" },
+  { id: 5, type: "radio_relay", model: "Ubiquiti airFiber 5X", ip: "10.2.0.1", status: "online", location: "Relay West" },
+  { id: 6, type: "router", model: "Cisco ASR 1001", ip: "10.0.2.1", status: "online", location: "Kharkiv Core" },
+  { id: 7, type: "base_station", model: "Ericsson RBS 6201", ip: "10.1.0.11", status: "online", location: "Tower B03" },
+  { id: 8, type: "switch", model: "D-Link DGS-1210", ip: "10.0.3.2", status: "online", location: "Odessa Hub" },
+  { id: 9, type: "firewall", model: "Fortigate 100E", ip: "10.0.0.254", status: "online", location: "Kyiv Gateway" },
+  { id: 10, type: "radio_relay", model: "Cambium PTP 650", ip: "10.2.0.5", status: "warning", location: "Relay East" },
+  { id: 11, type: "switch", model: "Cisco Nexus 9000", ip: "10.0.4.1", status: "online", location: "Core DC-2" },
+  { id: 12, type: "base_station", model: "Nokia AirScale", ip: "10.1.0.15", status: "offline", location: "Tower C21" }
+];
+
+const productsJson = [
+  { id: 1, name: "Wireless Mouse", category: "electronics", price: 25.99, stock: 120, rating: 4.5 },
+  { id: 2, name: "Mechanical Keyboard", category: "electronics", price: 79.99, stock: 60, rating: 4.8 },
+  { id: 3, name: "USB-C Hub", category: "electronics", price: 34.5, stock: 90, rating: 4.3 },
+  { id: 4, name: "Gaming Headset", category: "electronics", price: 59.0, stock: 45, rating: 4.6 },
+  { id: 5, name: "Office Chair", category: "furniture", price: 149.99, stock: 20, rating: 4.4 },
+  { id: 6, name: "Standing Desk", category: "furniture", price: 299.99, stock: 10, rating: 4.7 },
+  { id: 7, name: "Laptop Backpack", category: "accessories", price: 39.99, stock: 70, rating: 4.2 },
+  { id: 8, name: "Smart Watch", category: "electronics", price: 199.99, stock: 35, rating: 4.5 },
+  { id: 9, name: "Bluetooth Speaker", category: "electronics", price: 49.99, stock: 80, rating: 4.6 },
+  { id: 10, name: "Webcam 1080p", category: "electronics", price: 44.99, stock: 50, rating: 4.3 },
+  { id: 11, name: "Desk Lamp", category: "furniture", price: 29.99, stock: 65, rating: 4.4 },
+  { id: 12, name: "Monitor 27\"", category: "electronics", price: 229.99, stock: 15, rating: 4.7 },
+  { id: 13, name: "External SSD 1TB", category: "electronics", price: 119.99, stock: 40, rating: 4.8 }
+];
+
+const carBrandsJson = [
+  { id: 1, brand: "Toyota", country: "Japan", founded: 1937, isPremium: false },
+  { id: 2, brand: "BMW", country: "Germany", founded: 1916, isPremium: true },
+  { id: 3, brand: "Mercedes-Benz", country: "Germany", founded: 1926, isPremium: true },
+  { id: 4, brand: "Ford", country: "USA", founded: 1903, isPremium: false },
+  { id: 5, brand: "Volkswagen", country: "Germany", founded: 1937, isPremium: false },
+  { id: 6, brand: "Hyundai", country: "South Korea", founded: 1967, isPremium: false },
+  { id: 7, brand: "Kia", country: "South Korea", founded: 1944, isPremium: false },
+  { id: 8, brand: "Tesla", country: "USA", founded: 2003, isPremium: true },
+  { id: 9, brand: "Renault", country: "France", founded: 1899, isPremium: false },
+  { id: 10, brand: "Peugeot", country: "France", founded: 1810, isPremium: false },
+  { id: 11, brand: "Volvo", country: "Sweden", founded: 1927, isPremium: true },
+  { id: 12, brand: "Mazda", country: "Japan", founded: 1920, isPremium: false },
+  { id: 13, brand: "Audi", country: "Germany", founded: 1909, isPremium: true }
+];
+
+const gamesJson = [
+  {
+    id: 1,
+    title: "The Witcher 3: Wild Hunt",
+    genre: "RPG",
+    platform: ["PC", "PS5", "Xbox Series"],
+    rating: 9.8,
+    multiplayer: false,
+    price: 29.99,
+    releaseDate: "2015-05-18"
+  },
+  {
+    id: 2,
+    title: "Counter-Strike 2",
+    genre: "Shooter",
+    platform: ["PC"],
+    rating: 8.7,
+    multiplayer: true,
+    price: 0,
+    releaseDate: "2023-09-27"
+  },
+  {
+    id: 3,
+    title: "Cyberpunk 2077",
+    genre: "RPG",
+    platform: ["PC", "PS5", "Xbox Series"],
+    rating: 8.5,
+    multiplayer: false,
+    price: 39.99,
+    releaseDate: "2020-12-10"
+  },
+  {
+    id: 4,
+    title: "Minecraft",
+    genre: "Sandbox",
+    platform: ["PC", "PS5", "Xbox", "Switch", "Mobile"],
+    rating: 9.5,
+    multiplayer: true,
+    price: 19.99,
+    releaseDate: "2011-11-18"
+  },
+  {
+    id: 5,
+    title: "Dota 2",
+    genre: "MOBA",
+    platform: ["PC"],
+    rating: 9.0,
+    multiplayer: true,
+    price: 0,
+    releaseDate: "2013-07-09"
+  },
+  {
+    id: 6,
+    title: "Red Dead Redemption 2",
+    genre: "Action",
+    platform: ["PC", "PS5", "Xbox"],
+    rating: 9.7,
+    multiplayer: true,
+    price: 49.99,
+    releaseDate: "2018-10-26"
+  },
+  {
+    id: 7,
+    title: "Baldur's Gate 3",
+    genre: "RPG",
+    platform: ["PC", "PS5"],
+    rating: 9.9,
+    multiplayer: true,
+    price: 59.99,
+    releaseDate: "2023-08-03"
+  },
+  {
+    id: 8,
+    title: "Fortnite",
+    genre: "Battle Royale",
+    platform: ["PC", "PS5", "Xbox", "Switch", "Mobile"],
+    rating: 8.2,
+    multiplayer: true,
+    price: 0,
+    releaseDate: "2017-07-21"
+  },
+  {
+    id: 9,
+    title: "Stardew Valley",
+    genre: "Simulation",
+    platform: ["PC", "PS5", "Xbox", "Switch", "Mobile"],
+    rating: 9.1,
+    multiplayer: true,
+    price: 14.99,
+    releaseDate: "2016-02-26"
+  },
+  {
+    id: 10,
+    title: "Elden Ring",
+    genre: "RPG",
+    platform: ["PC", "PS5", "Xbox Series"],
+    rating: 9.6,
+    multiplayer: true,
+    price: 59.99,
+    releaseDate: "2022-02-25"
+  },
+  {
+    id: 11,
+    title: "Among Us",
+    genre: "Party",
+    platform: ["PC", "Mobile", "Switch"],
+    rating: 8.0,
+    multiplayer: true,
+    price: 4.99,
+    releaseDate: "2018-06-15"
+  },
+  {
+    id: 12,
+    title: "Hades",
+    genre: "Roguelike",
+    platform: ["PC", "PS5", "Switch", "Xbox"],
+    rating: 9.4,
+    multiplayer: false,
+    price: 24.99,
+    releaseDate: "2020-09-17"
+  }
+];
